@@ -8563,6 +8563,12 @@
     <string name="enhanced_4g_lte_mode_summary_4g_calling">Use 4G services to improve voice calls (recommended)</string>
     <!-- NR advanced calling(VoNR or Vo5G) title.  [CHAR LIMIT=50] -->
     <string name="nr_advanced_calling_title">Vo5G</string>
+    <string name="nr_standalone_title">Allow standalone 5G</string>
+    <string name="nr_standalone_enabled">The modem allows standalone 5G for this SIM.</string>
+    <string name="nr_standalone_disabled">Standalone 5G is currently disabled for this SIM.</string>
+    <string name="nr_voice_needs_standalone">Standalone 5G must be enabled on this SIM to change voice over 5G.</string>
+    <string name="nr_radio_unavailable">Radio status unavailable</string>
+    <string name="nr_radio_change_failed">Couldn’t confirm the change. %1$s</string>
     <!-- NR advanced calling(VoNR or Vo5G) summary.  [CHAR LIMIT=NONE] -->
     <string name="nr_advanced_calling_summary">Use 5G for voice calls</string>
     <!-- Title of a preference determining whether or not the user has allowed the device to share

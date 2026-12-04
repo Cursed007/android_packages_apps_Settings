@@ -52,7 +52,7 @@ class NrAdvancedCallingPreferenceControllerTest {
         mock<CallStateRepository> { on { isInCallFlow() } doReturn flowOf(false) }
 
     private val voNrRepository =
-        mock<VoNrRepository> { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(true) }
+        mock<VoNrRepository> { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(StandaloneRadioRepository.Voice(true, true, true)) }
 
     private val controller =
         NrAdvancedCallingPreferenceController(
@@ -71,7 +71,7 @@ class NrAdvancedCallingPreferenceControllerTest {
 
     @Test
     fun isChecked_voNrEnabled_on() {
-        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(true) }
+        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(StandaloneRadioRepository.Voice(true, true, true)) }
 
         composeTestRule.setContent { controller.Content() }
 
@@ -82,7 +82,7 @@ class NrAdvancedCallingPreferenceControllerTest {
 
     @Test
     fun isChecked_voNrDisabled_off() {
-        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(false) }
+        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(StandaloneRadioRepository.Voice(false, true, true)) }
 
         composeTestRule.setContent { controller.Content() }
 
@@ -127,12 +127,28 @@ class NrAdvancedCallingPreferenceControllerTest {
 
     @Test
     fun onClick_setVoNrEnabled(): Unit = runBlocking {
-        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(false) }
+        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(StandaloneRadioRepository.Voice(false, true, true)) }
 
         composeTestRule.setContent { controller.Content() }
         composeTestRule.onRoot().performClick()
 
         verify(voNrRepository).setVoNrEnabled(SUB_ID, true)
+    }
+
+    @Test
+    fun unreadableStateDisablesSwitch() {
+        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID) } doReturn flowOf(null) }
+        composeTestRule.setContent { controller.Content() }
+        composeTestRule.onNodeWithText(context.getString(R.string.nr_advanced_calling_title)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun changedSubscriptionLoadsItsOwnState() {
+        voNrRepository.stub { on { isVoNrEnabledFlow(SUB_ID + 1) } doReturn flowOf(StandaloneRadioRepository.Voice(false, true, true)) }
+        composeTestRule.setContent { controller.Content() }
+        composeTestRule.onNodeWithText(context.getString(R.string.nr_advanced_calling_title)).assertIsOn()
+        composeTestRule.runOnIdle { controller.init(SUB_ID + 1) }
+        composeTestRule.onNodeWithText(context.getString(R.string.nr_advanced_calling_title)).assertIsOff()
     }
 
     private companion object {
