@@ -350,6 +350,11 @@
               settings:controller=
                   "com.android.settings.network.telephony.NullAlgorithmsPreferenceController"/>
 
+          <com.android.settings.spa.preference.ComposePreference
+              android:key="nr_standalone"
+              settings:searchable="false"
+              settings:controller="com.android.settings.network.telephony.NrStandalonePreferenceController"/>
+
           <!-- Settings search is handled by NrAdvancedCallingSearchItem. -->
           <com.android.settings.spa.preference.ComposePreference
               android:key="nr_advanced_calling"
